@@ -13,7 +13,7 @@
 		{
 			"details": {
 				"type": "git",
-				"deployFile": "intelligencehub-deployment_HB_Tutorial.json",
+				"deployFile": "intelligencehub-deployment_HB_Tutorial_Start.json",
 				"repoName": "HBTutorial",
 				"ref": "main"
 			},

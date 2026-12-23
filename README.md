@@ -34,7 +34,7 @@ These must be beside `compose.yaml`.
 | `intelligencehub-certificatestore.pkcs12` | The hub's certificate store. It can hold private keys. |
 | `files` | Folder of files for the hub's pipelines, copied with its subfolders to `/usr/local/highbyte/appData/files`. The hub can read and write the copies. In a File connection, use `../appData/files`. |
 
-`deployment-settings.json` is a small pointer file. Its `repos` list names the Git repositories, and its `fragments` list names the deployment files and branches to load from them. It loads one deployment, [`intelligencehub-deployment_HB_Tutorial.json`](intelligencehub-deployment_HB_Tutorial.json), from the `main` branch of this repository on GitHub.
+`deployment-settings.json` is a small pointer file. Its `repos` list names the Git repositories, and its `fragments` list names the deployment files and branches to load from them. It loads one deployment, [`intelligencehub-deployment_HB_Tutorial_Start.json`](intelligencehub-deployment_HB_Tutorial_Start.json), from the `main` branch of this repository on GitHub.
 
 This repository is public, so the hub needs no Git login to read it.
 
