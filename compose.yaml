@@ -48,14 +48,6 @@ services:
       HIGHBYTE_DEPLOYMENT_FILE: "/usr/local/highbyte/appData/${HIGHBYTE_DEPLOYMENT_FILE_NAME:-deployment-settings.json}"
     volumes:
       - appdata:/usr/local/highbyte/appData
-      # Adds the DuckDB driver to the hub's own libraries. Mounts this one file, not the folder,
-      # so the libraries already in lib stay in place.
-      - type: bind
-        source: ./duckdb_jdbc-2.0.1.0-linux_amd64.jar
-        target: /usr/local/highbyte/runtime/lib/duckdb_jdbc-2.0.1.0-linux_amd64.jar
-        read_only: true
-        bind:
-          create_host_path: false
     restart: unless-stopped
 
 # The files that highbyte-files copies, from beside this file.

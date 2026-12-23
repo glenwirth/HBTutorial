@@ -22,7 +22,7 @@ The stack sets `ACCEPT_EULA=Y`, which accepts the [HighByte EULA](https://www.hi
 | Service | What it does |
 |---|---|
 | `highbyte-files` | Copies the settings file, certificate store and `files` folder into the `appdata` volume, replacing the versions there, then exits. |
-| `highbyte` | Starts after the copy, with the same volume mounted at `/usr/local/highbyte/appData` and the DuckDB driver mounted in `/usr/local/highbyte/runtime/lib`. Loads the deployment file on every start. |
+| `highbyte` | Starts after the copy, with the same volume mounted at `/usr/local/highbyte/appData`. Loads the deployment file on every start. |
 
 These must be beside `compose.yaml`.
 
@@ -32,7 +32,6 @@ These must be beside `compose.yaml`.
 |---|---|
 | `deployment-settings.json` | Points the hub at its configuration in Git |
 | `intelligencehub-certificatestore.pkcs12` | The hub's certificate store. It can hold private keys. |
-| `duckdb_jdbc-2.0.1.0-linux_amd64.jar` | DuckDB JDBC driver for Linux AMD64, which matches the hub image |
 | `files` | Folder of files for the hub's pipelines, copied with its subfolders to `/usr/local/highbyte/appData/files`. The hub can read and write the copies. In a File connection, use `../appData/files`. |
 
 `deployment-settings.json` is a small pointer file. Its `repos` list names the Git repositories, and its `fragments` list names the deployment files and branches to load from them. It loads one deployment, [`intelligencehub-deployment_HB_Tutorial.json`](intelligencehub-deployment_HB_Tutorial.json), from the `main` branch of this repository on GitHub.
