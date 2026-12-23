@@ -1,6 +1,9 @@
 # HBTutorial
 
 A Docker Compose stack that runs [HighByte](https://www.highbyte.com/) Intelligence Hub with its configuration pulled from Git.
+
+The configuration is based on the [Case Study](https://support.highbyte.com/kb/getting-started#case-study) in the HighByte Knowledge Base.
+
 ## Quick start
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/), or Docker Engine with the Compose plugin on Linux, and start it.
