@@ -1,0 +1,3240 @@
+{
+  "productInfo" : {
+    "company" : "HighByte",
+    "product" : "IntelligenceHub",
+    "version" : "4.6.0",
+    "build" : "2026.12.17.343",
+    "stage" : "Release"
+  },
+  "project" : {
+    "version" : 16,
+    "connections" : [ {
+      "name" : "HB_Tutorial_File",
+      "type" : "file",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Buffer_Pipeline", "HB_Tutorial_File_Connections" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "communicationProtocol" : {
+          "type" : "FILE_PROTOCOL",
+          "options" : { }
+        },
+        "directory" : "../appData/files",
+        "processedDirectory" : "../appData/files/processed",
+        "errorDirectory" : "../appData/files/error"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Buffer_Pipeline", "HB_Tutorial_Connections", "HB_Tutorial_Dynamic_Templating", "HB_Tutorial_File_Connections", "HB_Tutorial_Models", "HB_Tutorial_Static_Templating", "HB_Tutorial_Transform_Pipeline" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "cleanSession" : true,
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : "",
+        "clientId" : "HB_Tutorial_MQTT",
+        "maxMessagesReceived" : 0,
+        "host" : "0.0.0.0",
+        "port" : "1885"
+      }
+    }, {
+      "name" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Buffer_Pipeline", "HB_Tutorial_Connections", "HB_Tutorial_Dynamic_Templating", "HB_Tutorial_Models", "HB_Tutorial_Static_Templating", "HB_Tutorial_Transform_Pipeline" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : {
+        "subscriptionRate" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "security" : "None",
+        "authentication" : {
+          "type" : "Anonymous"
+        },
+        "connectTimeoutSeconds" : 5,
+        "requestTimeoutMS" : 5000,
+        "maxItemsPerRead" : 512,
+        "maxItemsPerWrite" : 256,
+        "certificateKeyPair" : {
+          "vault" : "Local",
+          "name" : "app-certificate-private-key"
+        },
+        "sessionName" : "",
+        "identifierMode" : "NodeId",
+        "host" : "52.10.6.4",
+        "port" : "49320",
+        "path" : ""
+      }
+    }, {
+      "name" : "HB_Tutorial_SQL_Server",
+      "type" : "jdbc.sqlserver",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Connections", "HB_Tutorial_Dynamic_Templating", "HB_Tutorial_Models", "HB_Tutorial_Transform_Pipeline" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "database" : "serviceinfo",
+        "username" : "highbyte",
+        "strategy" : {
+          "type" : "default"
+        },
+        "host" : "52.10.6.4",
+        "port" : "1433",
+        "password" : {
+          "type" : "Encrypted",
+          "value" : {
+            "keyId" : "nNwlGB14bykzzy4SWnmOrA==",
+            "iv" : "HYdU6l0IwWFCs62Xdlla+A==",
+            "ciphertext" : "jKO8iDR6pYz++6khi7uGKw=="
+          }
+        }
+      }
+    } ],
+    "conditions" : [ ],
+    "inputs" : [ {
+      "name" : "HB_Tutorial_File_Input_Read_By_File_Type",
+      "connection" : "HB_Tutorial_File",
+      "type" : "file",
+      "qualifier" : {
+        "includeMetadata" : true,
+        "type" : "File",
+        "regex" : "(.+jpg)",
+        "searchType" : "fileRegexSearch"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "HB_Tutorial_File_Input_Read_Wildcard",
+      "connection" : "HB_Tutorial_File",
+      "type" : "file",
+      "qualifier" : {
+        "includeMetadata" : true,
+        "type" : "File",
+        "regex" : "(.+)",
+        "searchType" : "fileRegexSearch"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Input_File",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "Tutorial/File",
+        "includeTopic" : false,
+        "type" : "Tag"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "dataType" : "Auto",
+        "type" : "Branch",
+        "maxDepth" : 1,
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Asset_Collection_Templated",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Collection",
+        "samplingInterval" : {
+          "duration" : 0,
+          "units" : "Seconds"
+        },
+        "ignoreBadQuality" : false,
+        "collection" : [ {
+          "name" : "Tutorial_CNC_Fanuc_AssetID",
+          "type" : "Tag",
+          "dataType" : "String",
+          "identifier" : {
+            "type" : "NodeId",
+            "namespaceIndex" : "2",
+            "identifierType" : "String",
+            "value" : "Tutorial.CNC_Fanuc_{{this.InputAssetID}}.AssetID"
+          }
+        }, {
+          "name" : "Tutorial_CNC_Fanuc_CuttingSpeed",
+          "type" : "Tag",
+          "dataType" : "Real32",
+          "identifier" : {
+            "type" : "NodeId",
+            "namespaceIndex" : "2",
+            "identifierType" : "String",
+            "value" : "Tutorial.CNC_Fanuc_{{this.InputAssetID}}.CuttingSpeed"
+          }
+        }, {
+          "name" : "Tutorial_CNC_Fanuc_MachineTemperature",
+          "type" : "Tag",
+          "dataType" : "Real32",
+          "identifier" : {
+            "type" : "NodeId",
+            "namespaceIndex" : "2",
+            "identifierType" : "String",
+            "value" : "Tutorial.CNC_Fanuc_{{this.InputAssetID}}.MachineTemperature"
+          }
+        }, {
+          "name" : "Tutorial_CNC_Fanuc_PowerCurrent",
+          "type" : "Tag",
+          "dataType" : "Real32",
+          "identifier" : {
+            "type" : "NodeId",
+            "namespaceIndex" : "2",
+            "identifierType" : "String",
+            "value" : "Tutorial.CNC_Fanuc_{{this.InputAssetID}}.PowerCurrent"
+          }
+        }, {
+          "name" : "Tutorial_CNC_Fanuc_FeedRate",
+          "type" : "Tag",
+          "dataType" : "Real32",
+          "identifier" : {
+            "type" : "NodeId",
+            "namespaceIndex" : "2",
+            "identifierType" : "String",
+            "value" : "Tutorial.CNC_Fanuc_{{this.InputAssetID}}.FeedRate"
+          }
+        } ]
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "name" : "{{this.InputAssetID}}",
+        "type" : "Static",
+        "params" : [ {
+          "name" : "InputAssetID",
+          "pattern" : "1001-1003"
+        } ]
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "InputAssetID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "1001",
+            "internalType" : {
+              "variant" : "String"
+            }
+          } ],
+          "modelVersion" : ""
+        }
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_AirPressure",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.AirPressure"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_AssetID",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "String",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.AssetID"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_AxisPositionX",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.AxisPositionX"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_AxisPositionY",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.AxisPositionY"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_AxisPositionZ",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.AxisPositionZ"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_CoolantpH",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.CoolantpH"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_CuttingSpeed",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.CuttingSpeed"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_FaultCode",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.FaultCode"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_FeedRate",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.FeedRate"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_MachineState",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.MachineState"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_MachineTemperature",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.MachineTemperature"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_PartProgamID",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "String",
+        "samplingInterval" : {
+          "duration" : 0,
+          "units" : "Seconds"
+        },
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.PartProgramID"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_PowerCurrent",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.PowerCurrent"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_PowerCurrentXAxis",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.PowerCurrentXAxis"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_PowerCurrentYAxis",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.PowerCurrentYAxis"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_PowerCurrentZAxis",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.PowerCurrentZAxis"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_ProductionCount",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.ProductionCount"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_RejectCount",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.RejectCount"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_SpindleLoad",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.SpindleLoad"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_SpindleSpeed",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.SpindleSpeed"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_SpindleTemperature",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Real32",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.SpindleTemperature"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_StateDescription",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "String",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.StateDescription"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_1001_ToolID",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "String",
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_1001.ToolID"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_Branch_Templated",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "dataType" : "Auto",
+        "type" : "Branch",
+        "maxDepth" : 1,
+        "cacheInterval" : {
+          "duration" : 1,
+          "units" : "Hours"
+        },
+        "ignoreBadQuality" : false,
+        "browseVariableNodes" : false,
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_Fanuc_{{this.InputAssetID}}"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "name" : "{{this.InputAssetID}}",
+        "type" : "Static",
+        "params" : [ {
+          "name" : "InputAssetID",
+          "pattern" : "1001-1003"
+        } ]
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "InputAssetID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "1001",
+            "internalType" : {
+              "variant" : "String"
+            }
+          } ],
+          "modelVersion" : ""
+        }
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_Machine_State_Dynamic",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "samplingInterval" : {
+          "units" : "Seconds",
+          "duration" : 1
+        },
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_{{this.InputAssetID}}.MachineState"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "name" : "{{this.InputAssetID}}",
+        "type" : "Off",
+        "params" : [ {
+          "name" : "InputAssetID",
+          "pattern" : "\"fanuc_1001\""
+        } ]
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "InputAssetID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "{{this.InputAssetID}}",
+            "internalType" : {
+              "variant" : "String"
+            }
+          } ],
+          "modelVersion" : ""
+        }
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_Part_Program_ID_Dynamic",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "String",
+        "samplingInterval" : {
+          "units" : "Seconds",
+          "duration" : 1
+        },
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_{{this.InputAssetID}}.PartProgamID"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "name" : "{{this.InputAssetID}}",
+        "type" : "Off",
+        "params" : [ {
+          "name" : "InputAssetID",
+          "pattern" : "\"Fanuc_1001\""
+        } ]
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "InputAssetID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "{{this.InputAssetID}}",
+            "internalType" : {
+              "variant" : "String"
+            }
+          } ],
+          "modelVersion" : ""
+        }
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_Reject_Count_Dynamic",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "Int16",
+        "samplingInterval" : {
+          "units" : "Seconds",
+          "duration" : 1
+        },
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_{{this.InputAssetID}}.RejectCount"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "InputAssetID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "{{this.InputAssetID}}",
+            "internalType" : {
+              "variant" : "String"
+            }
+          } ],
+          "modelVersion" : ""
+        }
+      }
+    }, {
+      "name" : "Tutorial_CNC_Fanuc_Tool_ID_Dynamic",
+      "connection" : "HB_Tutorial_OPC_UA",
+      "type" : "opc.tcp",
+      "qualifier" : {
+        "type" : "Tag",
+        "dataType" : "String",
+        "samplingInterval" : {
+          "units" : "Seconds",
+          "duration" : 1
+        },
+        "identifier" : {
+          "type" : "NodeId",
+          "namespaceIndex" : "2",
+          "identifierType" : "String",
+          "value" : "Tutorial.CNC_{{this.InputAssetID}}.ToolID"
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "InputAssetID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "{{this.InputAssetID}}",
+            "internalType" : {
+              "variant" : "String"
+            }
+          } ],
+          "modelVersion" : ""
+        }
+      }
+    }, {
+      "name" : "HB_Tutorial_SQL_Server_Input_Get_All_Assets",
+      "connection" : "HB_Tutorial_SQL_Server",
+      "type" : "jdbc.sqlserver",
+      "qualifier" : {
+        "query" : "select * from [dbo].[cmms_servicelogs]",
+        "type" : "query",
+        "index" : {
+          "enabled" : false,
+          "indexName" : "",
+          "indexValue" : ""
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "HB_Tutorial_SQL_Server_Input_Get_All_CNC_Asset_IDs",
+      "connection" : "HB_Tutorial_SQL_Server",
+      "type" : "jdbc.sqlserver",
+      "qualifier" : {
+        "query" : "select  [dbo].[cmms_servicelogs].[asset_id] from [dbo].[cmms_servicelogs] where [dbo].[cmms_servicelogs].[asset_type] = 'CNC'",
+        "type" : "query",
+        "index" : {
+          "enabled" : false,
+          "indexName" : "",
+          "indexValue" : ""
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "HB_Tutorial_SQL_Server_Input_Get_All_CNC_Assets",
+      "connection" : "HB_Tutorial_SQL_Server",
+      "type" : "jdbc.sqlserver",
+      "qualifier" : {
+        "type" : "query",
+        "query" : "select * from [dbo].[cmms_servicelogs] where [dbo].[cmms_servicelogs].[asset_type] = 'CNC'",
+        "index" : {
+          "enabled" : false,
+          "indexName" : "",
+          "indexValue" : ""
+        }
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "referenceMap" : [ ],
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    } ],
+    "outputs" : [ {
+      "name" : "HB_Tutorial_File_Output_File",
+      "connection" : "HB_Tutorial_File",
+      "type" : "file",
+      "qualifier" : {
+        "breakupArrays" : false,
+        "fileName" : "Tutorial_fileoutput.jpg",
+        "payloadReference" : "{{this.value}}",
+        "base64Decoding" : true,
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_CNC_Templated_Branch",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : true,
+        "topic" : "Tutorial/Templating/TemplatedConnection/{{this.AssetID}}",
+        "retained" : false,
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_CNC_Templated_Instance",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : true,
+        "topic" : "Tutorial/Templating/TemplatedInstance/{{this.AssetID}}",
+        "retained" : false,
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_CNC_Templated_Pipeline",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : true,
+        "topic" : "Tutorial/Templating/TemplatedPipeline/{{this._name}}",
+        "retained" : false,
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_File",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Tutorial/File",
+        "retained" : false,
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_Model_Complex",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Tutorial/Model/Complex",
+        "retained" : false,
+        "filterList" : [ ],
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_Model_Simple",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Tutorial/Model/Simple",
+        "retained" : false,
+        "type" : "Tag"
+      }
+    }, {
+      "name" : "HB_Tutorial_MQTT_Output_OPC_UA_Branch",
+      "connection" : "HB_Tutorial_MQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Tutorial/OPC_UA_Branch",
+        "retained" : false,
+        "type" : "Tag"
+      }
+    } ],
+    "modeling" : {
+      "models" : [ {
+        "name" : "HB_Tutorial_CNC_Asset_Info",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Buffer_Pipeline" ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "AssetID",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "String"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Temperature",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Temperature_UOM",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "CuttingSpeed",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "PowerCurrent",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "FeedRate",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "LastServiceDate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "LastServiceNotes",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        } ],
+        "modelVersion" : ""
+      }, {
+        "name" : "HB_Tutorial_Models_CNC_Asset_Info",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Models", "HB_Tutorial_Static_Templating" ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "AssetID",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "String"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Temperature",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Temperature_UOM",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "CuttingSpeed",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "PowerCurrent",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "FeedRate",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "LastServiceDate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "LastServiceNotes",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        } ],
+        "modelVersion" : ""
+      }, {
+        "name" : "HB_Tutorial_Models_Enterprise_CNC",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Models", "HB_Tutorial_Transform_Pipeline" ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "Enterprise",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Site",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Area",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Line",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Modeled",
+          "name" : "Values",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "model" : "HB_Tutorial_Models_CNC_Asset_Info"
+        }, {
+          "attributeType" : "Object",
+          "name" : "ProgramInfo",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "ProgramID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "internalType" : {
+              "variant" : "Any"
+            }
+          }, {
+            "attributeType" : "Internal",
+            "name" : "ToolID",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "internalType" : {
+              "variant" : "Any"
+            }
+          }, {
+            "attributeType" : "Internal",
+            "name" : "MachineState",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "internalType" : {
+              "variant" : "Any"
+            }
+          }, {
+            "attributeType" : "Internal",
+            "name" : "RejectCount",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "internalType" : {
+              "variant" : "Any"
+            }
+          } ]
+        } ],
+        "modelVersion" : ""
+      }, {
+        "name" : "HB_Tutorial_Program_Info",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Dynamic_Templating" ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "ProgramID",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "ToolID",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "MachineState",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        }, {
+          "attributeType" : "Internal",
+          "name" : "RejectCount",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : {
+            "variant" : "Any"
+          }
+        } ],
+        "modelVersion" : ""
+      } ],
+      "instances" : [ {
+        "name" : "HB_Tutorial_CNC_Asset_Info_Instance",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Buffer_Pipeline" ],
+        "model" : "HB_Tutorial_CNC_Asset_Info",
+        "rootValueAs" : "Object",
+        "template" : {
+          "name" : "{{this.InstanceAssetID}}",
+          "type" : "Static",
+          "params" : [ {
+            "name" : "InstanceAssetID",
+            "pattern" : "1001-1003"
+          } ]
+        },
+        "executeMode" : "V3Legacy",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "AssetID",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Asset_Collection_Templated({\"InputAssetID\":\"{{this.InstanceAssetID}}\"})}}.Tutorial_CNC_Fanuc_AssetID"
+          }
+        }, {
+          "name" : "Temperature",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Asset_Collection_Templated({\"InputAssetID\":\"{{this.InstanceAssetID}}\"})}}.Tutorial_CNC_Fanuc_MachineTemperature"
+          }
+        }, {
+          "name" : "Temperature_UOM",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "F"
+        }, {
+          "name" : "CuttingSpeed",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Asset_Collection_Templated({\"InputAssetID\":\"{{this.InstanceAssetID}}\"})}}.Tutorial_CNC_Fanuc_CuttingSpeed"
+          }
+        }, {
+          "name" : "PowerCurrent",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Asset_Collection_Templated({\"InputAssetID\":\"{{this.InstanceAssetID}}\"})}}.Tutorial_CNC_Fanuc_PowerCurrent"
+          }
+        }, {
+          "name" : "FeedRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Asset_Collection_Templated({\"InputAssetID\":\"{{this.InstanceAssetID}}\"})}}.Tutorial_CNC_Fanuc_FeedRate"
+          }
+        }, {
+          "name" : "LastServiceDate",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "LastServiceNotes",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "inline",
+          "model" : {
+            "name" : "params",
+            "tags" : [ ],
+            "attributes" : [ {
+              "attributeType" : "Internal",
+              "name" : "InstanceAssetID",
+              "nullable" : false,
+              "required" : false,
+              "array" : false,
+              "defaultValue" : "1001",
+              "internalType" : {
+                "variant" : "String"
+              }
+            } ],
+            "modelVersion" : ""
+          }
+        }
+      }, {
+        "name" : "HB_Tutorial_Models_CNC_Asset_Info_Instance",
+        "tags" : [ "HB_Tutorial_Models", "HB_Tutorial" ],
+        "model" : "HB_Tutorial_Models_CNC_Asset_Info",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "AssetID",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Tutorial_CNC_Fanuc_1001_AssetID",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_OPC_UA"
+            }
+          }
+        }, {
+          "name" : "Temperature",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Tutorial_CNC_Fanuc_1001_MachineTemperature",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_OPC_UA"
+            }
+          }
+        }, {
+          "name" : "Temperature_UOM",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "F"
+        }, {
+          "name" : "CuttingSpeed",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Tutorial_CNC_Fanuc_1001_CuttingSpeed",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_OPC_UA"
+            }
+          }
+        }, {
+          "name" : "PowerCurrent",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Tutorial_CNC_Fanuc_1001_PowerCurrent",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_OPC_UA"
+            }
+          }
+        }, {
+          "name" : "FeedRate",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Tutorial_CNC_Fanuc_1001_FeedRate",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_OPC_UA"
+            }
+          }
+        }, {
+          "name" : "LastServiceDate",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "HB_Tutorial_SQL_Server_Input_Get_All_CNC_Assets",
+              "path" : "[0].date",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_SQL_Server"
+            }
+          }
+        }, {
+          "name" : "LastServiceNotes",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "HB_Tutorial_SQL_Server_Input_Get_All_CNC_Assets",
+              "path" : "[0].notes",
+              "params" : { },
+              "connectionName" : "HB_Tutorial_SQL_Server"
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "HB_Tutorial_Models_CNC_Asset_Info_Instance_Templated",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Static_Templating" ],
+        "model" : "HB_Tutorial_Models_CNC_Asset_Info",
+        "rootValueAs" : "Object",
+        "template" : {
+          "name" : "{{this.InstanceAssetID}}",
+          "type" : "Static",
+          "params" : [ {
+            "name" : "InstanceAssetID",
+            "pattern" : "1001-1003"
+          } ]
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "AssetID",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial.CNC_Fanuc_{{this.InstanceAssetID}}.AssetID}};"
+          }
+        }, {
+          "name" : "Temperature",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial.CNC_Fanuc_{{this.InstanceAssetID}}.MachineTemperature}};"
+          }
+        }, {
+          "name" : "Temperature_UOM",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "F"
+        }, {
+          "name" : "CuttingSpeed",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial.CNC_Fanuc_{{this.InstanceAssetID}}.CuttingSpeed}};"
+          }
+        }, {
+          "name" : "PowerCurrent",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial.CNC_Fanuc_{{this.InstanceAssetID}}.PowerCurrent}};"
+          }
+        }, {
+          "name" : "FeedRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial.CNC_Fanuc_{{this.InstanceAssetID}}.FeedRate}};"
+          }
+        }, {
+          "name" : "LastServiceDate",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "LastServiceNotes",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "inline",
+          "model" : {
+            "name" : "params",
+            "tags" : [ ],
+            "attributes" : [ {
+              "attributeType" : "Internal",
+              "name" : "InstanceAssetID",
+              "nullable" : false,
+              "required" : false,
+              "array" : false,
+              "defaultValue" : "1001",
+              "internalType" : {
+                "variant" : "String"
+              }
+            } ],
+            "modelVersion" : ""
+          }
+        }
+      }, {
+        "name" : "HB_Tutorial_Models_Enterprise_CNC_Instance",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Models", "HB_Tutorial_Transform_Pipeline" ],
+        "model" : "HB_Tutorial_Models_Enterprise_CNC",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "Enterprise",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "Tutorial"
+        }, {
+          "name" : "Site",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "Site 1"
+        }, {
+          "name" : "Area",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "Area 1"
+        }, {
+          "name" : "Line",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "Line 1"
+        }, {
+          "name" : "Values",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "attributes" : [ {
+            "name" : "AssetID",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_AssetID",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "Temperature",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return ({{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_1001_MachineTemperature}}-32)*.5556;"
+            }
+          }, {
+            "name" : "Temperature_UOM",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Empty"
+              }
+            },
+            "defaultValue" : "C"
+          }, {
+            "name" : "CuttingSpeed",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_CuttingSpeed",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "PowerCurrent",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_PowerCurrent",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "FeedRate",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_FeedRate",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "LastServiceDate",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "HB_Tutorial_SQL_Server_Input_Get_All_CNC_Assets",
+                "path" : "[0].date",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_SQL_Server"
+              }
+            }
+          }, {
+            "name" : "LastServiceNotes",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Empty"
+              }
+            }
+          } ]
+        }, {
+          "name" : "ProgramInfo",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "attributes" : [ {
+            "name" : "ProgramID",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_PartProgamID",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "ToolID",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_ToolID",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "MachineState",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_MachineState",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          }, {
+            "name" : "RejectCount",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Input",
+                "name" : "Tutorial_CNC_Fanuc_1001_RejectCount",
+                "path" : "",
+                "params" : { },
+                "connectionName" : "HB_Tutorial_OPC_UA"
+              }
+            }
+          } ]
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "HB_Tutorial_Program_Info_Instance_Dynamic_Template",
+        "tags" : [ "HB_Tutorial", "HB_Tutorial_Dynamic_Templating" ],
+        "model" : "HB_Tutorial_Program_Info",
+        "rootValueAs" : "Object",
+        "template" : {
+          "name" : "{{this.asset_id}}",
+          "type" : "Dynamic",
+          "reference" : "{{Connection.HB_Tutorial_SQL_Server.HB_Tutorial_SQL_Server_Input_Get_All_CNC_Asset_IDs}}"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "ProgramID",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_Part_Program_ID_Dynamic({\"InputAssetID\":\"{{this.asset_id}}\"})}};"
+          }
+        }, {
+          "name" : "ToolID",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_Tool_ID_Dynamic({\"InputAssetID\":\"{{this.asset_id}}\"})}};"
+          }
+        }, {
+          "name" : "MachineState",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_Machine_State_Dynamic({\"InputAssetID\":\"{{this.asset_id}}\"})}};"
+          }
+        }, {
+          "name" : "RejectCount",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_Reject_Count_Dynamic({\"InputAssetID\":\"{{this.asset_id}}\"})}};"
+          }
+        } ],
+        "parameters" : {
+          "type" : "inline",
+          "model" : {
+            "name" : "params",
+            "tags" : [ ],
+            "attributes" : [ {
+              "attributeType" : "Internal",
+              "name" : "asset_id",
+              "nullable" : false,
+              "required" : false,
+              "array" : false,
+              "defaultValue" : "{{this.asset_id}}",
+              "internalType" : {
+                "variant" : "String"
+              }
+            } ],
+            "modelVersion" : ""
+          }
+        }
+      } ]
+    },
+    "pipelines" : [ {
+      "name" : "HB_Tutorial_Buffer_Pipeline",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Buffer_Pipeline" ],
+      "inputStages" : [ "Transform" ],
+      "stages" : [ {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".JavaScriptTransformConfig",
+          "transformExpression" : "stage.setMetadata(\"AssetID\", event.value.AssetID)\r\nstage.setValue(event.value);"
+        },
+        "outputs" : [ "TimedBuffer" ]
+      }, {
+        "name" : "TimedBuffer",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TimedBufferConfig",
+          "windowExpression" : "stage.setBufferKey(event.value.AssetID);",
+          "windowInterval" : {
+            "duration" : 10,
+            "units" : "Seconds"
+          }
+        },
+        "outputs" : [ "CSV", "WriteNew" ]
+      }, {
+        "name" : "WriteNew",
+        "display" : {
+          "position" : {
+            "x" : 1140,
+            "y" : -67
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.HB_Tutorial_MQTT}}",
+          "eventPath" : "",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Tutorial/PipelineBuffer/{{event.metadata.bufferKey}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "type" : "Tag"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "CSV",
+        "display" : {
+          "position" : {
+            "x" : 1140,
+            "y" : 67
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".CSVFormatConfig",
+          "outgoingType" : "File",
+          "delimiter" : ","
+        },
+        "outputs" : [ "WriteNew_1" ]
+      }, {
+        "name" : "WriteNew_1",
+        "display" : {
+          "position" : {
+            "x" : 1590,
+            "y" : 67
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.HB_Tutorial_File}}",
+          "eventPath" : "",
+          "connectionType" : "file",
+          "qualifier" : {
+            "fileName" : "{{event.metadata.bufferKey}}.csv",
+            "breakupArrays" : false,
+            "type" : "Tag"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "FlowTrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 2,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Instance.HB_Tutorial_CNC_Asset_Info_Instance}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_CNC_Asset_Info_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Models" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_Model_Simple}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Instance.HB_Tutorial_Models_CNC_Asset_Info_Instance}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_CNC_Templated_Instance_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Static_Templating" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_CNC_Templated_Instance}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Instance.HB_Tutorial_Models_CNC_Asset_Info_Instance_Templated}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_Enterprise_Asset_Info_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Models" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_Model_Complex}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Instance.HB_Tutorial_Models_Enterprise_CNC_Instance}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_File_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_File_Connections" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_File}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Connection.HB_Tutorial_File.HB_Tutorial_File_Input_Read_By_File_Type}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_OPC_UA_Branch_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Connections" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_OPC_UA_Branch}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Connection.HB_Tutorial_OPC_UA.Tutorial}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_OPC_UA_Templated_Input_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Static_Templating" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_CNC_Templated_Branch}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_Branch_Templated}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_Program_Dynamic_Templated_Instance_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Dynamic_Templating" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Output_CNC_Templated_Pipeline}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Exception",
+            "interval" : {
+              "duration" : 1,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "{{Connection.HB_Tutorial_OPC_UA.Tutorial_CNC_Fanuc_Machine_State_Dynamic({\"InputAssetID\":\"{{this.asset_id}}\"})}}",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Instance.HB_Tutorial_Program_Info_Instance_Dynamic_Template({\"asset_id\":\"{{this.asset_id}}\"})}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "name" : "{{this.asset_id}}",
+            "type" : "Dynamic",
+            "reference" : "{{Connection.HB_Tutorial_SQL_Server.HB_Tutorial_SQL_Server_Input_Get_All_CNC_Asset_IDs}}"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_Read_File_From_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_File_Connections" ],
+      "inputStages" : [ "Targets" ],
+      "stages" : [ {
+        "name" : "Targets",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.HB_Tutorial_File.HB_Tutorial_File_Output_File}}" ],
+          "eventPath" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "Flow",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 10,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Connection.HB_Tutorial_MQTT.HB_Tutorial_MQTT_Input_File}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HB_Tutorial_Transform_To_MQTT",
+      "tags" : [ "HB_Tutorial", "HB_Tutorial_Transform_Pipeline" ],
+      "inputStages" : [ "WriteNew_Original", "Flatten" ],
+      "stages" : [ {
+        "name" : "WriteNew_Original",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : -67
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.HB_Tutorial_MQTT}}",
+          "eventPath" : "",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Tutorial/Transform/Original",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "type" : "Tag"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Flatten",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 67
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".FlattenConfig",
+          "delimiter" : "/"
+        },
+        "outputs" : [ "Breakup", "WriteNew_Flatten" ]
+      }, {
+        "name" : "WriteNew_Flatten",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.HB_Tutorial_MQTT}}",
+          "eventPath" : "",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Tutorial/Transform/Flattened",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "type" : "Tag"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 135
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "all",
+          "depth" : 1
+        },
+        "outputs" : [ "WriteNew_Breakup" ]
+      }, {
+        "name" : "WriteNew_Breakup",
+        "display" : {
+          "position" : {
+            "x" : 1140,
+            "y" : 135
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.HB_Tutorial_MQTT}}",
+          "eventPath" : "",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Tutorial/Transform/Breakup/{{event.metadata.breakupName}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "type" : "Tag"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "completion"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "queueSize" : 10000,
+      "triggers" : [ {
+        "name" : "FlowTrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerFlow",
+          "enabled" : false,
+          "flowEvaluation" : {
+            "type" : "Polled",
+            "interval" : {
+              "duration" : 5,
+              "units" : "Seconds"
+            },
+            "mode" : "Always",
+            "expression" : "",
+            "delay" : {
+              "duration" : 0,
+              "units" : "Seconds"
+            }
+          },
+          "inReferences" : [ "{{Instance.HB_Tutorial_Models_Enterprise_CNC_Instance}}" ],
+          "publishMode" : "All",
+          "template" : {
+            "type" : "Off"
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    } ],
+    "tags" : [ {
+      "name" : "HB_Tutorial"
+    }, {
+      "name" : "HB_Tutorial_Buffer_Pipeline"
+    }, {
+      "name" : "HB_Tutorial_Connections"
+    }, {
+      "name" : "HB_Tutorial_Dynamic_Templating"
+    }, {
+      "name" : "HB_Tutorial_File_Connections"
+    }, {
+      "name" : "HB_Tutorial_Models"
+    }, {
+      "name" : "HB_Tutorial_Static_Templating"
+    }, {
+      "name" : "HB_Tutorial_Transform_Pipeline"
+    } ],
+    "functions" : [ ],
+    "namespace" : [ ],
+    "lookupMap" : [ ],
+    "servers" : {
+      "i3x" : {
+        "historyReadPipeline" : {
+          "type" : "Empty"
+        },
+        "writePipeline" : {
+          "type" : "Empty"
+        }
+      },
+      "mcp" : {
+        "tools" : [ ]
+      },
+      "rest" : {
+        "endpoints" : [ ]
+      }
+    }
+  },
+  "network" : {
+    "version" : 0,
+    "groups" : [ ],
+    "hubs" : [ ]
+  },
+  "accessControl" : {
+    "apiKeys" : [ ],
+    "version" : 0,
+    "roles" : [ {
+      "name" : "admin",
+      "policyVersion" : 3,
+      "claims" : [ {
+        "resources" : [ "*" ],
+        "actions" : [ "*" ]
+      } ],
+      "aliases" : [ ]
+    }, {
+      "name" : "default",
+      "policyVersion" : 3,
+      "claims" : [ {
+        "resources" : [ "*" ],
+        "actions" : [ "read" ]
+      }, {
+        "resources" : [ "connection", "instance", "pipeline" ],
+        "actions" : [ "*" ]
+      } ],
+      "aliases" : [ ]
+    } ],
+    "users" : [ {
+      "name" : "administrator",
+      "credentials" : {
+        "salt" : "rT9r7e9RyXzqh4v16QplHw==",
+        "hashedPassword" : "RsFY4oNGN4Y9vqLrdzuucOCkga2PVHJjaGtbkRNXrLgBLHNqlL8jY9qxzrVACoqXdfuzHrWRjasa5dVuIqPghA=="
+      },
+      "policyVersion" : 3,
+      "roles" : [ "admin" ],
+      "claims" : [ ]
+    } ]
+  },
+  "system" : {
+    "version" : 0,
+    "variables" : [ ],
+    "secrets" : [ ],
+    "certificates" : [ {
+      "alias" : "ssl-certificate-private-key",
+      "chain" : "MIIEHTCCAwWgAwIBAgIIfYVSANKrFkgwDQYJKoZIhvcNAQELBQAwQjEhMB8GA1UEAwwYSGlnaEJ5dGUvSW50ZWxsaWdlbmNlSHViMRAwDgYDVQQKDAdVbmtub3duMQswCQYDVQQGEwJVUzAeFw0yNjEyMjIxOTI1NDVaFw0zMTEyMjExOTI1NDVaMEIxITAfBgNVBAMMGEhpZ2hCeXRlL0ludGVsbGlnZW5jZUh1YjEQMA4GA1UECgwHVW5rbm93bjELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDGKx1r7kD7+gdgZDbOB4uBFKUrREfvxT+1WI4Vppdn7XfnMOyFFXcQQl7WsmobGiPaZ7q+lm1Wy/J7SlAWDkv94PRnjjHc6EPxda1CwLETvHQ+vpPZZaxL4OFLSB0sp4AKqs+zVx5yAHC0IgPzuBs9+BoGBH6/vXRcHqA8Jp1oyNK/XF2jbfclflATvHcbZaDAHDfNUlP1Jqac/oLkhLw94omVlie7VUX8ndarN8vNcFS8OzLoPeFyQ700ddjqewAXxR3PMRLteNrvgSNC2auh8CJoZGVCgBVQCB7cxWu2UQXlqU2+uEYUlGWtegE2Gel6ylK4GQ88dzfrdhp6PTfjAgMBAAGjggEVMIIBETBGBgNVHREEPzA9hit1cm46R1dJUlRILTI5SEpYTTQ6SGlnaEJ5dGU6SW50ZWxsaWdlbmNlSHVigg5HV0lSVEgtMjlISlhNNDALBgNVHQ8EBAMCAvQwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMAkGA1UdEwQCMAAwHQYDVR0OBBYEFPiKeea8359PesJeNYidTDMDlMn0MHEGA1UdIwRqMGiAFPiKeea8359PesJeNYidTDMDlMn0oUakRDBCMSEwHwYDVQQDDBhIaWdoQnl0ZS9JbnRlbGxpZ2VuY2VIdWIxEDAOBgNVBAoMB1Vua25vd24xCzAJBgNVBAYTAlVTggh9hVIA0qsWSDANBgkqhkiG9w0BAQsFAAOCAQEAN2Ce03ueK+wl905sUw5ttXkXi0weHNxyjPsrxgsjRyK2d/C+JQvzqVWOY9vyhiCvlruE2iPmMovTcZcf7nG4gexPA5jKNfEemtHVFvX5WI3L6YwOBr/aEAxRWur0JZJcrPoXw4f72yab8BkohccpE2jDUn3iHlJhSzwSCG+VfOCfTJ3q9S2t829PLVVviBDrYtbpCamFRFwnGZnHtX2t9Dv54GCecQZ+rD44vyXXAjUreb1u0U5t/1doStk/xq+WJYPGoXgzOJNVhMkLnzj2y99Q3PqTg5WCW9siNFLoEz42Bd7p0k1wrRpmHHljBkHB+QXo5ZdGbZHag8mToILQ9g==",
+      "encryptKey" : {
+        "type" : "Encrypted",
+        "value" : {
+          "keyId" : "nNwlGB14bykzzy4SWnmOrA==",
+          "iv" : "zQZo5nce10k3lGTC3Y7dUA==",
+          "ciphertext" : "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"
+        }
+      }
+    }, {
+      "alias" : "app-certificate-private-key",
+      "chain" : "MIIEHzCCAwegAwIBAgIJAPJ8K9TIKqXTMA0GCSqGSIb3DQEBCwUAMEIxITAfBgNVBAMMGEhpZ2hCeXRlL0ludGVsbGlnZW5jZUh1YjEQMA4GA1UECgwHVW5rbm93bjELMAkGA1UEBhMCVVMwHhcNMjYxMjIyMjAzODEwWhcNMzExMjIxMjAzODEwWjBCMSEwHwYDVQQDDBhIaWdoQnl0ZS9JbnRlbGxpZ2VuY2VIdWIxEDAOBgNVBAoMB1Vua25vd24xCzAJBgNVBAYTAlVTMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAstrywN69i/naboJxUx2ceLvhUMBIiDm/NpBvlZAjuIZJTXdVcGVj8x9z46nyctnvr0cDD+ZFYuVgGji8vYjvbiMtFrIVprgdxFObZIhdP1AG4nwA+FBU4f88OaUqOiSOwZM05cgvFzUmyoVJCV7hEgRHZ4d18/yOQTLa6ipqbFTo/la4VGJZf66xy5+DZdeetYiU5QWeUMQLkBGN+J7D3pME3Jvca2uAh61m4Mu4kR7GfisJeRJVpeHjYxzmKHpoQl+udMTZWkTqLdkTfp9c5J3df4Xio9kgSt4qx53Zlra8DXRLiK8+qRYDBtUJTg3RDzEiL1kqadbBS37FH/znMwIDAQABo4IBFjCCARIwRgYDVR0RBD8wPYYrdXJuOkdXSVJUSC0yOUhKWE00OkhpZ2hCeXRlOkludGVsbGlnZW5jZUh1YoIOR1dJUlRILTI5SEpYTTQwCwYDVR0PBAQDAgL0MB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAJBgNVHRMEAjAAMB0GA1UdDgQWBBSEkKVsJKo283hz9DjQS5S9eDxruDByBgNVHSMEazBpgBSEkKVsJKo283hz9DjQS5S9eDxruKFGpEQwQjEhMB8GA1UEAwwYSGlnaEJ5dGUvSW50ZWxsaWdlbmNlSHViMRAwDgYDVQQKDAdVbmtub3duMQswCQYDVQQGEwJVU4IJAPJ8K9TIKqXTMA0GCSqGSIb3DQEBCwUAA4IBAQBkCzdqqylPsShTi5LmYspn6equHLzyyvg9bVf0hjxFMzUTATAErfbz1fzdzegdSQFfs67l11NfwoOEHPfiuMRry5U440U7MFsMQi7G6+M/mArAc3hUSoaREgsqYXWaMS+C7L5hsY7CDQ+jVKNZqc595Y5AySf4Zs0pqQuNOaOuRy88zXpg6VmOeSlekP4Lytv41OE7xLoFAu0XlG1yuQXiQDy+MY8m8I/IuxdhN9SRsLRbeiogaD/MHhBGZWToeB38rIPSHsJ9U3yRZIbrNgvjRZ8w3QRZx7KJCNk1iexTxWA6OMh8y12EWZK6jPyCzDPXmSHHvDeDECpky+FKYQhn",
+      "encryptKey" : {
+        "type" : "Encrypted",
+        "value" : {
+          "keyId" : "nNwlGB14bykzzy4SWnmOrA==",
+          "iv" : "qAVLm0DEEcvS8WbygBswlA==",
+          "ciphertext" : "DKdJTiwJ1bRqtJ1/ArbL675HiOyMv/blIEhVuyw9MslDdQA0JOgJlvpI5EgvSTelXWOYFbiTcQKx/kxyS/WUWhApjDvcWEktUJqiyY6e9I1aAW9D8jdXnk16w8BXsCrGSBNw/XDaysGRV92BBFfT2nt4V4LXC2NdqJQqgSvXNj48oYRoTZz4jHXVwFhDJn4Ohi6jt485embm27NRv4QYSFXiQU4P8HNnvwCRveGYs1Ua3wrAhg5SLmUnJVZgAOHvIjnndxZkMasFOx+91OkcFVzfxX1hxJfOMsf/fq2x7/KaH1QormT0mTkZNFVGYSaMBXtBbnhZbe1qqXB8iz9u3tUEynpc/fgxQRN3StIE7Ph9/XxV5O9dNXEOSCbxOUAAVHjBI/ZZkk4aZCVPLF8GIubld7Evidf8dl76UnjmcWEuMQkcl6rJxLbzvr3+qqtbWBSwcCAGDHORtqD17NFDyO8549clSZWUeSg9O5z4N6vVkJAEDGWK9vaM27K/ZvMt7tNWmQtqZ+FpOk/LhOWdrIgqlFlsAjmQWS6j3X7jWrnC16fKxF2sFsbFBIOrQsJWkh96KkBDp2cvRXMnaAGJccLL99DqekBht90vSbaRS5kj8fPa2GGTZLU0+M/AbWGVO2IVgTZ+Tf2H1DSk0kdDKVECSz2H3nRpH7MxMyXWB0VdZ1zXu3SNe+nmDztUohHlNFXTqBZr2JdXGfRQBDu5XwRtI8iMlcSWtVLOOSX1ug9F4BF7tyjl9MuT6iiE8F9Jtr2zq6HvDV1jeltxmCJviYHkh317YV63oa2FXM7cLuOJIQvGLmcEwwUflK/Q56qURev7dI0mqV1rWJLx0XOyKCigolmhxoTADt5jCqn71S/k/CZn7O1XCkxINuj5IMiUMgObjQNZEBpJk3zo6dNPte4WmWTeJraByMgP92HrvrK9wg4jP0/NzyvWe5VdrNxn8JmMMDTuizC4ZQiT8TjRlxCYD+SAWOJSTMC+QsQOx9s+P7JnXO2nHVD5GHOkVcKDmNuEgJTLF+SJFfWgLk4DCiGBxIUIob69JikxusTTg/KHO9DF4X3obb0M61FTamNrJ/TGT6K1bf+xvUOufPFs2kwilMnP1LxIoNS2zs3WQZCPWaoxyEB1409B2qllg8t+JZ1nD/C850wOO76tPuyh39fHwbw3oxjVd21M9yVaKRCOyXVfFwVxVQH52zf1MmDVMi1ZMWVO8KMc/p1ToW9Ac200N14JZj1Iaas+l0nTiqy3nUOOHTg9gx5if0rrOz/PUJmVleVHPjWPkhvc/bo0r94ybqCmeFgsmZzl3Aox0Yo2jRxv5Q2+wiVkRxar8f3cYCvibDOgnl+ivtIktmH4TVoMMXEDY24kLl/l8+rHsRpaF8HSD4zppyAvejpTb5SxdNzSv8vQhelxL2jtNiFgt0OCK0XDoK4GJF4Ej194xyHzlY5osSmaNIZGiT3bfuRNgDNoGQkDcsNZixRP1DLc95hB+ONSqXML1LrchCOxdUZMGnDr6RYxg26UWIrXekcYbVbP/rLJGH0gPJ0WAMD3bcrODRSZfo6h/iy1ucdNFzn1jxbRlSEp2+eGUVNjl2FGiahf5rw1/sXDSI0F0MsiEs7RWhojDaMhFTa0M9agxBM6IEaxDZCiE7F9qJ3sRo/5EWngRTEiEXuIbX/jpMcTKnxcb8rGr3h5A4R1vxVEfdG/ZzNpHxQJ70BxdrdgIjjPiZCL3CUO4fciBMy9DK/HATE8CwAlXqv7clw/B2FvPZzOy3aXSluL938GqREYtyqFC25SIrY5dXo14MsPhVyKmGT5fNuUJQRzz0BrtkjyHlFo9SiuLBvqwFLkpI1lK7ppZjp19Z62qarLKu2aeMiXpnzxEW10nLyFJybUTvQ0x7oDdpbwBfWlPhzlyebibjmYTLGyRw5EJkE9WVU6C8eOHuH2+sh//p0iFfSJlbJlT8n13tgAqKqLYWcmYy4gfnrJQ5MDls4si+b/5VW5+SneLXjTUgzXblUsADglCpGdfSzmDmiqZ699IDqJQAASyZ5lHuWFmjh4OEHei3HsLwWGUQoSfB8M84AC+sjkNMppw4DkkV+ooheqrS7YAoy3FLnuIptyRuRr3tCv53IRAdOrvQVik9WfZGTDfHTeFXI5wHgylp0I0//dLqy+1YqYe/+s"
+        }
+      }
+    } ],
+    "settings" : {
+      "version" : 3,
+      "directories" : { },
+      "api" : {
+        "sessionTimeout" : {
+          "duration" : 8,
+          "units" : "Hours"
+        },
+        "authenticationPreference" : "STAY_LOGGED_IN",
+        "allowedOrigins" : [ ]
+      },
+      "configuration" : {
+        "scheme" : "http",
+        "schemeCertificate" : {
+          "vault" : "Local",
+          "name" : "ssl-certificate-private-key"
+        },
+        "port" : 45245,
+        "centralConfig" : false,
+        "autoSaveIntervalSeconds" : 60,
+        "backupCopies" : 50,
+        "highByteNamespace" : "enabled",
+        "hubName" : ""
+      },
+      "hbMqttBroker" : {
+        "enabled" : true,
+        "allowAnonymous" : true,
+        "endpoints" : [ {
+          "hostname" : "0.0.0.0",
+          "port" : 1885,
+          "useSSL" : false,
+          "certificateKeyAlias" : {
+            "vault" : "",
+            "name" : ""
+          },
+          "protocol" : "mqtt.tcp"
+        }, {
+          "hostname" : "0.0.0.0",
+          "port" : 1886,
+          "useSSL" : false,
+          "certificateKeyAlias" : {
+            "vault" : "",
+            "name" : ""
+          },
+          "protocol" : "mqtt.ws"
+        } ]
+      },
+      "httpServer" : {
+        "hostname" : "0.0.0.0",
+        "port" : 8885,
+        "useHttps" : false,
+        "schemeCertificate" : {
+          "vault" : "",
+          "name" : ""
+        },
+        "allowAnonymous" : false,
+        "authenticationModes" : [ "API_KEY" ],
+        "oauth" : {
+          "issuer" : "",
+          "audiences" : [ ],
+          "usernameClaim" : "sub",
+          "rolesClaim" : "groups",
+          "requiredScopes" : [ ],
+          "clockSkewSeconds" : 60
+        }
+      },
+      "serversConfig" : {
+        "i3xServer" : {
+          "enabled" : false
+        },
+        "mcpServer" : {
+          "enabled" : false,
+          "configTools" : "disabled",
+          "toolRefreshPeriod" : {
+            "duration" : 5,
+            "units" : "Minutes"
+          },
+          "auditToolCalls" : false
+        },
+        "restDataServer" : {
+          "enabled" : false,
+          "auditEndpointCalls" : false
+        }
+      },
+      "log" : {
+        "debugLogging" : "NONE",
+        "fileSizeMB" : 100,
+        "logAuditEvents" : false
+      },
+      "redundancy" : {
+        "backup" : {
+          "enabled" : false,
+          "primary" : {
+            "uri" : "",
+            "pingIntervalSeconds" : 10,
+            "pingAttempts" : 1,
+            "pingRequestTimeoutSeconds" : 10
+          }
+        }
+      },
+      "expressionEngine" : {
+        "allowExpressionEval" : false,
+        "allowEnvironmentVariables" : false,
+        "expressionEngineTimeoutSeconds" : 10,
+        "hubBindingName" : "hub",
+        "allowExpressionImports" : false
+      },
+      "backup" : {
+        "mode" : "disabled",
+        "cronSchedule" : "0 3 * * *",
+        "repo" : {
+          "type" : "git",
+          "name" : "HubBackup",
+          "uri" : "",
+          "author" : "HighByte IntelligenceHub",
+          "email" : "<>",
+          "auth" : {
+            "type" : "none"
+          }
+        },
+        "branch" : "highbyte-backup",
+        "deployFile" : "intelligencehub-deployment.json"
+      }
+    }
+  }
+}

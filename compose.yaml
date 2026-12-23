@@ -1,0 +1,69 @@
+# Runs HighByte Intelligence Hub with its configuration pulled from Git.
+# To change the image, a port or the deployment file, set its variable in a file named .env
+# beside this one. See README.md.
+services:
+  # Copies the deployment file, certificate store and files folder into the hub's volume, then
+  # exits. The hub starts after it. The copies belong to the hub's user, and
+  # --no-preserve=mode makes them writable even if the originals are read-only.
+  # No restart policy: the copy stays in the volume, and the hub depends on this completing.
+  highbyte-files:
+    image: ${HIGHBYTE_IMAGE:-highbyte/intelligence-hub:latest}
+    network_mode: none
+    entrypoint:
+      - cp
+      - -rf
+      - --no-preserve=mode
+      - "/${HIGHBYTE_DEPLOYMENT_FILE_NAME:-deployment-settings.json}"
+      - /intelligencehub-certificatestore.pkcs12
+      - /files
+      - /usr/local/highbyte/appData/
+    configs:
+      - source: deployment-settings
+        target: "/${HIGHBYTE_DEPLOYMENT_FILE_NAME:-deployment-settings.json}"
+      - source: certificate-store
+        target: /intelligencehub-certificatestore.pkcs12
+    volumes:
+      - appdata:/usr/local/highbyte/appData
+      # A folder can't be passed as a config, so it is mounted read-only to copy from.
+      # create_host_path: false stops with an error if the folder is missing.
+      - type: bind
+        source: ./files
+        target: /files
+        read_only: true
+        bind:
+          create_host_path: false
+
+  highbyte:
+    image: ${HIGHBYTE_IMAGE:-highbyte/intelligence-hub:latest}
+    depends_on:
+      highbyte-files:
+        condition: service_completed_successfully
+    ports:
+      - "${HIGHBYTE_CONFIG_PORT:-45245}:45245"
+      - "${HIGHBYTE_MQTT_PORT:-1885}:1885"
+      - "${HIGHBYTE_DATA_PORT:-8885}:8885"
+    environment:
+      ACCEPT_EULA: "Y"
+      # Applied on every start: replaces the hub's configuration with the one from Git.
+      HIGHBYTE_DEPLOYMENT_FILE: "/usr/local/highbyte/appData/${HIGHBYTE_DEPLOYMENT_FILE_NAME:-deployment-settings.json}"
+    volumes:
+      - appdata:/usr/local/highbyte/appData
+      # Adds the DuckDB driver to the hub's own libraries. Mounts this one file, not the folder,
+      # so the libraries already in lib stay in place.
+      - type: bind
+        source: ./duckdb_jdbc-2.0.1.0-linux_amd64.jar
+        target: /usr/local/highbyte/runtime/lib/duckdb_jdbc-2.0.1.0-linux_amd64.jar
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+
+# The files that highbyte-files copies, from beside this file.
+configs:
+  deployment-settings:
+    file: "./${HIGHBYTE_DEPLOYMENT_FILE_NAME:-deployment-settings.json}"
+  certificate-store:
+    file: ./intelligencehub-certificatestore.pkcs12
+
+volumes:
+  appdata:
