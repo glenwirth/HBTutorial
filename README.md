@@ -38,6 +38,15 @@ These must be beside `compose.yaml`.
 
 This repository is public, so the hub needs no Git login to read it.
 
+## Loading the completed tutorial
+
+The stack starts with the tutorial's starting point. To see the finished version, load [`intelligencehub-deployment_HB_Tutorial_Completed.json`](intelligencehub-deployment_HB_Tutorial_Completed.json) in either of these ways:
+
+- **When the hub starts:** in `deployment-settings.json`, change `deployFile` to `intelligencehub-deployment_HB_Tutorial_Completed.json`. Then run `docker compose up -d --force-recreate`.
+- **While the hub is running:** import the file with the hub's Project Import feature. This lasts until the hub restarts, when it loads the deployment named in `deployment-settings.json` again.
+
+Both ways can replace your own work in the hub, so export anything you want to keep first.
+
 ## Changing the configuration
 
 To change what the hub loads, edit `fragments` in `deployment-settings.json`. Each `repoName` must match the `name` of an entry in `repos`.
